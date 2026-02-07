@@ -1,0 +1,89 @@
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-header" dir="rtl">
+            <div class="blog-badge">
+                <i class="bi bi-book-fill"></i>
+                <span class="badge-dot"></span>
+                <span>مدونتنا</span>
+            </div>
+            <h1 class="blog-title">
+                استكشف <span class="highlight">مقالاتنا</span>
+            </h1>
+            <p class="blog-subtitle">
+                اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+            </p>
+        </div>
+        <div class="filter-section">
+            <div class="filter-tabs" dir="rtl">
+                <button class="filter-tab" [class.active]="selectedCategory === 'all'" (click)="filterByCategory('all')">
+                    جميع المقالات
+                </button>
+                <button class="filter-tab" [class.active]="selectedCategory === 'إضاءة'" (click)="filterByCategory('إضاءة')">
+                    إضاءة
+                </button>
+                <button class="filter-tab" [class.active]="selectedCategory === 'بورتريه'" (click)="filterByCategory('بورتريه')">
+                    بورتريه
+                </button>
+                <button class="filter-tab" [class.active]="selectedCategory === 'مناظر طبيعية'" (click)="filterByCategory('مناظر طبيعية')">
+                    مناظر طبيعية
+                </button>
+                <button class="filter-tab" [class.active]="selectedCategory === 'تقنيات'" (click)="filterByCategory('تقنيات')">
+                    تقنيات
+                </button>
+                <button class="filter-tab" [class.active]="selectedCategory === 'معدات'" (click)="filterByCategory('معدات')">
+                    معدات
+                </button>
+            </div>
+            <div class="search-box" dir="rtl">
+                <input type="text" class="search-input" placeholder="ابحث في المقالات..." dir="rtl">
+                <i class="bi bi-search search-icon"></i>
+            </div>
+        </div>
+
+        <div class="view-toggle" dir="rtl">
+            <span class="results-count">عرض <strong>{{ filteredPosts.length }}</strong> مقالات</span>
+        </div>
+
+        <div style="height: 40px;"></div>
+
+        <div class="articles-grid" dir="rtl">
+            @for (Info of filteredPosts; track Info.id) {
+                <div class="blog-card">
+                    <div class="blog-card-image">
+                        <img [src]="Info.image" [alt]="Info.title">
+                        <span class="blog-category-badge">{{ Info.category }}</span>
+                    </div>
+
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <div class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>{{ Info.readTime }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span>{{ Info.date }}</span>
+                            </div>
+                        </div>
+
+                        <h3 class="blog-card-title">{{ Info.title }}</h3>
+                        <p class="blog-card-description">{{ Info.excerpt }}</p>
+
+                        <div class="blog-card-footer">
+                            <div class="blog-author">
+                                <img [src]="Info.author.avatar" [alt]="Info.author.name" class="author-avatar">
+                                <div class="author-info">
+                                    <div class="author-name">{{ Info.author.name }}</div>
+                                    <div class="author-role">{{ Info.author.role }}</div>
+                                </div>
+                            </div>
+                            <div class="blog-arrow">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
